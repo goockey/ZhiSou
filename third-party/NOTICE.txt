@@ -1,0 +1,1 @@
+Includes AndroidX Media3 1.5.1, AndroidX Core, Collection, Annotation, ExifInterface, Tracing (Android Open Source Project), Guava and FailureAccess (Google), Kotlin stdlib (JetBrains). Licensed under Apache License 2.0. See Apache-2.0.txt.
