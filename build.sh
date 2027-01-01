@@ -14,4 +14,4 @@ java -jar build/cache/ecj.jar -encoding UTF-8 -proc:none -1.8 -classpath "$andro
 "$tools/d8" --min-api 26 --lib "$android" --output build/dex build/classes/app/focus/bsearch/*.class build/libs/*.jar
 "$tools/aapt" package -f -M src/AndroidManifest.xml -S src/res -A src/assets -I "$android" -F build/raw.apk
 zip -j build/raw.apk build/dex/classes*.dex
-"$tools/zipalign" -f 4 build/raw.apk build/ZhiSou-1.4-unsigned.apk
+"$tools/zipalign" -f 4 build/raw.apk build/ZhiSou-1.5-unsigned.apk

@@ -51,8 +51,15 @@ public final class Playback extends Service implements Player.Listener {
    session.setSessionActivity(PendingIntent.getActivity(this,0,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));
  }
  ExoPlayer create(){
-   DefaultLoadControl load=new DefaultLoadControl.Builder().setBufferDurationsMs(45000,90000,2200,3500).setTargetBufferBytes(96*1024*1024).build();
    BoostFactory factory=new BoostFactory(this);
+   DefaultLoadControl load=new DefaultLoadControl(
+      new androidx.media3.exoplayer.upstream.DefaultAllocator(true,C.DEFAULT_BUFFER_SEGMENT_SIZE),
+      45000,90000,2200,3500,96*1024*1024,false,0,false){
+     @Override public boolean shouldContinueLoading(LoadControl.Parameters p){
+       return super.shouldContinueLoading(p) || (factory.preparing && p.playWhenReady
+         && p.bufferedDurationUs<12000000L && getAllocator().getTotalBytesAllocated()<112*1024*1024);
+     }
+   };
    ExoPlayer p=new ExoPlayer.Builder(this,factory).setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_OFF).setLoadControl(load).setWakeMode(C.WAKE_MODE_LOCAL).build();
    p.setAudioAttributes(AudioAttributes.DEFAULT,true);p.setHandleAudioBecomingNoisy(true);
    factories.put(p,factory);players.add(p);return p;

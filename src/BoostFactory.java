@@ -9,6 +9,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
 final class BoostFactory extends DefaultRenderersFactory {
+ volatile long latestFrame,unstableAt;
  volatile int intentional;
  volatile float sourceFps,peakRequest;
  volatile boolean preparing;
@@ -65,6 +66,9 @@ final class BoostFactory extends DefaultRenderersFactory {
      }
      @Override protected void renderOutputBufferV21(MediaCodecAdapter codec,int index,long time,long release){
        super.renderOutputBufferV21(codec,index,time,release);
+       long now=android.os.SystemClock.elapsedRealtime();
+       if(now-latestFrame>140)unstableAt=now;
+       latestFrame=now;
        if(previousRelease!=0&&release>previousRelease){
          long delta=release-previousRelease;
          if(delta>longestGap)longestGap=delta;

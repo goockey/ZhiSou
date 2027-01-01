@@ -35,9 +35,25 @@ public class Cinema extends Activity {
  String fmt(long ms){return String.format(Locale.US,"%d:%02d",ms/60000,ms/1000%60);}
  android.graphics.Bitmap cover;
  boolean primed;
+ long sampleStart;
+ int initialFrames,initialDrops;
+ void sample(){
+   sampleStart=android.os.SystemClock.elapsedRealtime();
+   androidx.media3.exoplayer.DecoderCounters c=player.getVideoDecoderCounters();
+   if(c!=null){c.ensureUpdated();initialFrames=c.renderedOutputBufferCount;initialDrops=c.droppedBufferCount;}
+   else {initialFrames=initialDrops=0;}
+ }
+ boolean steady(){
+   BoostFactory f=background.factory(player);
+   androidx.media3.exoplayer.DecoderCounters c=player.getVideoDecoderCounters();
+   if(c==null||f==null)return false;
+   c.ensureUpdated();
+   if(c.droppedBufferCount!=initialDrops||c.renderedOutputBufferCount<initialFrames){sample();return false;}
+   return Policy.steady(android.os.SystemClock.elapsedRealtime(),sampleStart,f.unstableAt,f.latestFrame,c.renderedOutputBufferCount-initialFrames);
+ }
  final Runnable preheat=()->{
    if(!holding&&!scrubbing&&this.foreground&&player!=null&&player.isPlaying()&&this.background!=null){
-     this.background.prime(player,true);primed=true;
+     sample();this.background.prime(player,true);primed=true;
    }
  };
  void cancelPrime(){
@@ -55,8 +71,13 @@ public class Cinema extends Activity {
        info.setText("2× 等待缓冲 · 松手取消");info.setVisibility(0);
        root.postDelayed(this,160);return;
      }
+     if(!primed)preheat.run();
+     if(!steady()){
+       info.setText("2× 等待画面稳定 · 松手取消");info.setVisibility(0);
+       root.postDelayed(this,60);return;
+     }
      pendingBoost=false;holding=true;
-     if(!primed){background.prime(player,true);primed=true;}
+
      player.setPlaybackSpeed(2f);
      info.setTranslationY(-root.getHeight()*.33f);info.setText("▶▶  2×");info.setVisibility(0);
      root.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -337,14 +358,14 @@ public class Cinema extends Activity {
    });
    GestureDetector detector=new GestureDetector(this,new GestureDetector.SimpleOnGestureListener(){
      public boolean onDown(MotionEvent e){if(player==null)return false;start=player.getCurrentPosition();
-       root.postDelayed(preheat,Math.min(120,ViewConfiguration.getLongPressTimeout()/2));return true;}
+       preheat.run();return true;}
      public void onLongPress(MotionEvent e){if(!holding&&!scrubbing&&player!=null&&player.isPlaying()){
        root.removeCallbacks(preheat);pendingBoost=true;tryBoost.run();
      }}
      public boolean onSingleTapConfirmed(MotionEvent e){if(failed)load(link);else if(controls.isShown())conceal();else show();return true;}
-     public boolean onDoubleTap(MotionEvent e){playPause();return true;}
+     public boolean onDoubleTap(MotionEvent e){endHold();playPause();return true;}
      public boolean onScroll(MotionEvent a,MotionEvent b,float x,float y){
-       if(!holding)cancelPrime();if(a==null||holding||player.getDuration()<=0)return false;
+       if(!holding)endHold();if(a==null||holding||player.getDuration()<=0)return false;
        float dx=b.getX()-a.getX();
        if(!scrubbing&&Math.abs(dx)<=Math.abs(b.getY()-a.getY()))return false;
        scrubbing=true;show();
@@ -399,6 +420,7 @@ public class Cinema extends Activity {
          if(player==p&&events.containsAny(Player.EVENT_POSITION_DISCONTINUITY,Player.EVENT_PLAYBACK_PARAMETERS_CHANGED,Player.EVENT_IS_PLAYING_CHANGED,Player.EVENT_PLAYBACK_STATE_CHANGED,Player.EVENT_PLAYER_ERROR))captions.run();
        }
        public void onVideoSizeChanged(VideoSize s){if(s.height>0){aspect=s.width*s.pixelWidthHeightRatio/s.height;fit();}}
+       public void onPlayWhenReadyChanged(boolean ready,int reason){if(!ready)endHold();}
        public void onIsPlayingChanged(boolean on){comments.invalidate();root.setKeepScreenOn(on);if(!holding)show();}
      });
      load(getIntent().getStringExtra("link"));

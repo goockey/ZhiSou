@@ -1,10 +1,10 @@
-# 纯净B站 · ZhiSou v1.4
+# 纯净B站 · ZhiSou v1.5
 
 非官方 Android 客户端，围绕搜索和播放设计。支持相关度排序、下拉换一批、触底加载、收藏与观看历史、弹幕、字幕、分 P、合集、长按二倍速及后台播放。剪贴板视频链接经确认后才打开。
 
 ## 工程
 
-- `src/AndroidManifest.xml` 记录 Android 版本、权限、组件与链接入口。versionCode 40，最低 API 26，目标 API 35。
+- `src/AndroidManifest.xml` 记录 Android 版本、权限、组件与链接入口。versionCode 41，最低 API 26，目标 API 35。
 - `src/*.java` 包含应用、播放器、后台服务、网络、字幕、弹幕、进度和链接处理等源码。Java 包名为 app.focus.bsearch。
 - `src/assets/focus.js` 负责页面适配、搜索、收藏等功能。`src/res/` 包含图标。
 - `build.sh` 和 `dependencies.py` 是命令行构建配置。本项目原本使用 ECJ、D8、AAPT 和 zipalign，无需 Gradle。公开版去掉了私有签名步骤。
@@ -19,16 +19,16 @@ sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0
 bash build.sh
 ```
 
-首次构建需要连接 Google Maven 与 Maven Central。脚本校验 SHA-256，并将下载文件缓存在 build/cache。可通过 BUILD_TOOLS 和 ANDROID_JAR 分别指定工具目录和平台 android.jar。生成文件为 `build/ZhiSou-1.4-unsigned.apk`。
+首次构建需要连接 Google Maven 与 Maven Central。脚本校验 SHA-256，并将下载文件缓存在 build/cache。可通过 BUILD_TOOLS 和 ANDROID_JAR 分别指定工具目录和平台 android.jar。生成文件为 `build/ZhiSou-1.5-unsigned.apk`。
 
 APK 需要使用自己的密钥签名后才能安装。使用 Android Build Tools 的 apksigner，密钥文件请保存在仓库外，通过交互提示输入口令。
 
 ```bash
-"$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEYSTORE" --out build/local.apk build/ZhiSou-1.4-unsigned.apk
+"$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEYSTORE" --out build/local.apk build/ZhiSou-1.5-unsigned.apk
 "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/local.apk
 ```
 
-KEYSTORE 为个人签名文件的绝对路径。不同签名无法覆盖原发布版。v1.4 的应用 ID tv.danmaku.bili 与官方客户端相同，签名不同，不能并存。独立开发时建议修改清单中的 package 为自己的应用 ID，保留组件完整类名。修改后部分外部应用的定向跳转可能无法使用。
+KEYSTORE 为个人签名文件的绝对路径。不同签名无法覆盖原发布版。v1.5 的应用 ID tv.danmaku.bili 与官方客户端相同，签名不同，不能并存。独立开发时建议修改清单中的 package 为自己的应用 ID，保留组件完整类名。修改后部分外部应用的定向跳转可能无法使用。
 
 ## 依赖和限制
 
