@@ -1,0 +1,20 @@
+{
+  "androidx.media3:media3-common:1.5.1:aar": "ee69fc48b9ea9c5e1381cbf89bcab96e254fd7bd1f31891642bb4e1c1f6c6fd7",
+  "androidx.media3:media3-container:1.5.1:aar": "b163c43acbb47244b3ffedc5f216f349cfc8ca9585d3b73b7f32b7228fd63dff",
+  "androidx.media3:media3-datasource:1.5.1:aar": "b86cfb137a94bf471d6b2802415edd4fe66038dab6986682133786ca7dd43de2",
+  "androidx.media3:media3-decoder:1.5.1:aar": "6cd78cad4c1ef8aa16876fcd923eefc3894b538960798698a891cc7f419b8b34",
+  "androidx.media3:media3-extractor:1.5.1:aar": "f2a146209e040409ed2cea3daa74932011c3b4ac451427f1738569821b21d084",
+  "androidx.media3:media3-database:1.5.1:aar": "13bf4ccce6bc9e8ef8e04a62e90fa6c1589b89bee8633f0db9f61ae2c23f6ef6",
+  "androidx.media3:media3-exoplayer:1.5.1:aar": "11bb9687acd2c0bdd0a99a32006c8ac632ac138ffd996ae7293f375514721b51",
+  "androidx.core:core:1.13.1:aar": "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59",
+  "androidx.annotation:annotation:1.3.0:jar": "97dc45afefe3a1e421da42b8b6e9f90491477c45fc6178203e3a5e8a05ee8553",
+  "com.google.guava:guava:33.3.1-android:jar": "2c3e41d1b380f2044d257947a3aa82dabf3ae4b978622745254aa18b6cf89ab0",
+  "com.google.guava:failureaccess:1.0.2:jar": "8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064",
+  "androidx.collection:collection:1.1.0:jar": "632a0e5407461de774409352940e292a291037724207a787820c77daf7d33b72",
+  "org.jetbrains.kotlin:kotlin-stdlib:1.9.24:jar": "858b902696da9cf585ab9d98ffc1c2712269828354dfe9107e3711b084a36468",
+  "androidx.tracing:tracing:1.2.0:aar": "6faa90390d1fdbf0adb9a99bf99de67b94c6c6f35aea9510593a9d17973736a2",
+  "androidx.media3:media3-common-ktx:1.5.1:aar": "21b64a192651e52c629c1a50725e971b340166849b03520708bd9a263ea6ef8c",
+  "androidx.annotation:annotation-experimental:1.3.1:aar": "e4d49dc3880b7b7437ea54ce71461e02897faa4e1ecc53e63ecadb1a14c20c9c",
+  "androidx.exifinterface:exifinterface:1.3.6:aar": "1804105e9e05fdd8f760413bad5de498c381aa329f4f9d94c851bc891ac654c6",
+  "org.eclipse.jdt:ecj:3.36.0:jar": "a9a969911a55ffd7ad04d3ca4caf4f363b7b80a27701289dba3cc713084080c0"
+}
